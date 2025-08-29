@@ -38,11 +38,9 @@ namespace Laboratorio
                 return;
             }
 
-            // Aquí podrías guardar los datos, por ahora solo muestra un mensaje
+            // Muestra mensaje y cierra la ventana (regresa al menú)
             MessageBox.Show("Ingreso registrado correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
-
-            // Opcional: Limpiar campos o cerrar ventana
-            // this.Close();
+            this.Close();
         }
     }
 }

@@ -18,9 +18,8 @@ namespace Laboratorio
 
         private void IngresosButton_Click(object sender, RoutedEventArgs e)
         {
-            // Abre la ventana de ingresos
             var ingresoWindow = new IngresoWindow();
-            ingresoWindow.Owner = this; // Opcional, ventana modal
+            ingresoWindow.Owner = this;
             ingresoWindow.ShowDialog();
         }
     }
