@@ -11,10 +11,17 @@ namespace Laboratorio
 
         private void CerrarSesion_Click(object sender, RoutedEventArgs e)
         {
-            // Mostrar el login (MainWindow) y cerrar el menú
             MainWindow login = new MainWindow();
             login.Show();
             this.Close();
+        }
+
+        private void IngresosButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Abre la ventana de ingresos
+            var ingresoWindow = new IngresoWindow();
+            ingresoWindow.Owner = this; // Opcional, ventana modal
+            ingresoWindow.ShowDialog();
         }
     }
 }

@@ -1,0 +1,61 @@
+﻿<Window x:Class="Laboratorio.IngresoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Registro de Ingreso" Height="430" Width="410" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#263248">
+    <Grid>
+        <Border Background="#222b38" CornerRadius="16" Margin="20" Padding="20" Effect="{DynamicResource {x:Static SystemParameters.DropShadowKey}}">
+            <StackPanel>
+                <TextBlock Text="Registro de Ingreso" FontSize="22" FontWeight="Bold" Foreground="#8fffc1" Margin="0,0,0,18" HorizontalAlignment="Center"/>
+
+                <!-- TipoDocumento -->
+                <TextBlock Text="Tipo de Documento:" Foreground="White" Margin="0,10,0,2"/>
+                <ComboBox x:Name="TipoDocumentoComboBox" Background="#263248" Foreground="#8fffc1" BorderBrush="#1976D2" FontSize="15" Height="28">
+                    <ComboBoxItem Content="DNI"/>
+                    <ComboBoxItem Content="RUC"/>
+                    <ComboBoxItem Content="Carnet Extranjería"/>
+                </ComboBox>
+
+                <!-- Numero Documento -->
+                <TextBlock Text="Número Documento:" Foreground="White" Margin="0,12,0,2"/>
+                <TextBox x:Name="NumeroDocumentoTextBox" Background="#263248" Foreground="#8fffc1" FontSize="15" Height="28" BorderBrush="#1976D2"/>
+
+                <!-- Placa -->
+                <TextBlock Text="Placa:" Foreground="White" Margin="0,12,0,2"/>
+                <TextBox x:Name="PlacaTextBox" Background="#263248" Foreground="#8fffc1" FontSize="15" Height="28" BorderBrush="#1976D2"/>
+
+                <!-- Turno -->
+                <TextBlock Text="Turno:" Foreground="White" Margin="0,12,0,2"/>
+                <ComboBox x:Name="TurnoComboBox" Background="#263248" Foreground="#8fffc1" BorderBrush="#1976D2" FontSize="15" Height="28">
+                    <ComboBoxItem Content="Mañana"/>
+                    <ComboBoxItem Content="Tarde"/>
+                    <ComboBoxItem Content="Noche"/>
+                </ComboBox>
+
+                <!-- Nombre Conductor -->
+                <TextBlock Text="Nombre Conductor:" Foreground="White" Margin="0,12,0,2"/>
+                <TextBox x:Name="NombreConductorTextBox" Background="#263248" Foreground="#8fffc1" FontSize="15" Height="28" BorderBrush="#1976D2"/>
+
+                <!-- Nombre Cliente -->
+                <TextBlock Text="Nombre Cliente:" Foreground="White" Margin="0,12,0,2"/>
+                <TextBox x:Name="NombreClienteTextBox" Background="#263248" Foreground="#8fffc1" FontSize="15" Height="28" BorderBrush="#1976D2"/>
+
+                <!-- Fecha y Hora -->
+                <TextBlock Text="Fecha y Hora:" Foreground="White" Margin="0,12,0,2"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <DatePicker x:Name="FechaIngresoPicker" Background="#263248" Foreground="#8fffc1" BorderBrush="#1976D2" Width="140"/>
+                    <TextBox x:Name="HoraIngresoTextBox" Width="70" Margin="10,0,0,0" Background="#263248" Foreground="#8fffc1" BorderBrush="#1976D2" FontSize="15" VerticalContentAlignment="Center" Text="HH:mm"/>
+                </StackPanel>
+
+                <!-- Peso de Ingreso -->
+                <TextBlock Text="Peso de Ingreso (kg):" Foreground="White" Margin="0,12,0,2"/>
+                <TextBox x:Name="PesoIngresoTextBox" Background="#263248" Foreground="#8fffc1" FontSize="15" Height="28" BorderBrush="#1976D2"/>
+
+                <!-- Botón registrar -->
+                <Button Content="Registrar"
+                        Background="#1976D2" Foreground="White" FontSize="16" FontWeight="Bold"
+                        Margin="0,22,0,0" Height="38" BorderThickness="0"
+                        HorizontalAlignment="Center" Width="120" Click="RegistrarButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

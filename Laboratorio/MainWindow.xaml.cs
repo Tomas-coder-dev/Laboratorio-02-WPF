@@ -14,11 +14,9 @@ namespace Laboratorio
             string usuario = UsernameTextBox.Text;
             string contraseña = PasswordBox.Password;
 
-            // Lista de usuarios válidos
             if ((usuario == "admin" && contraseña == "1234") ||
                 (usuario == "fabricio" && contraseña == "fabricio"))
             {
-                // Login OK, abrir menú principal
                 MenuWindow menu = new MenuWindow();
                 menu.Show();
                 this.Close();

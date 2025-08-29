@@ -1,33 +1,110 @@
 ﻿<Window x:Class="Laboratorio.MenuWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Menú Principal" Height="450" Width="800" WindowStartupLocation="CenterScreen">
-    <Grid Margin="20">
-        <StackPanel>
-            <TextBlock Text="Menú Principal" FontSize="26" FontWeight="Bold" Margin="0,0,0,20"/>
-            <Expander Header="Operaciones (2 Puntos)" Margin="0,0,0,10">
+        Title="MENÚ PRINCIPAL" Height="420" Width="670" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#263248">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Panel azul lateral -->
+        <StackPanel Background="#1976D2" Grid.Column="0" VerticalAlignment="Stretch">
+            <TextBlock Text="MENÚ" FontSize="26" FontWeight="Bold" Foreground="White" Margin="0,30,0,30" HorizontalAlignment="Center"/>
+
+            <!-- Expander: Operaciones -->
+            <Expander Header="Operaciones" Foreground="White" FontWeight="Bold" FontSize="16" Background="Transparent" BorderThickness="0" Margin="0,10,0,0">
                 <StackPanel>
-                    <Button Content="Ingresos" Margin="10"/>
-                    <Button Content="Salida" Margin="10"/>
+                    <Button Content="Ingresos"
+                            Background="#263248"
+                            Foreground="#8fffc1"
+                            BorderBrush="#8fffc1"
+                            BorderThickness="2"
+                            FontWeight="Bold"
+                            FontSize="14"
+                            Width="150"
+                            Height="30"
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Left"
+                            Cursor="Hand"
+                            Click="IngresosButton_Click"/>
+                    <Button Content="Salida"
+                            Background="#263248"
+                            Foreground="#8fffc1"
+                            BorderBrush="#8fffc1"
+                            BorderThickness="2"
+                            FontWeight="Bold"
+                            FontSize="14"
+                            Width="150"
+                            Height="30"
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Left"
+                            Cursor="Hand"/>
                 </StackPanel>
             </Expander>
-            <Expander Header="Mantenimientos (2 Puntos)" Margin="0,0,0,10">
+            <!-- Expander: Mantenimientos -->
+            <Expander Header="Mantenimientos" Foreground="White" FontWeight="Bold" FontSize="16" Background="Transparent" BorderThickness="0" Margin="0,10,0,0">
                 <StackPanel>
-                    <Button Content="Conductores" Margin="10"/>
-                    <Button Content="Transportistas" Margin="10"/>
-                    <Button Content="Camiones" Margin="10"/>
-                    <Button Content="Productos" Margin="10"/>
+                    <Button Content="Conductores" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Transportistas" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Camiones" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Productos" Style="{StaticResource MenuButtonStyle}"/>
                 </StackPanel>
             </Expander>
-            <Expander Header="Reportes (2 Puntos)">
+            <!-- Expander: Reportes -->
+            <Expander Header="Reportes" Foreground="White" FontWeight="Bold" FontSize="16" Background="Transparent" BorderThickness="0" Margin="0,10,0,0">
                 <StackPanel>
-                    <Button Content="Cargas" Margin="10"/>
-                    <Button Content="Ingresos" Margin="10"/>
-                    <Button Content="Salidas" Margin="10"/>
+                    <Button Content="Cargas" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Ingresos" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Salidas" Style="{StaticResource MenuButtonStyle}"/>
                 </StackPanel>
             </Expander>
-            <!-- Botón para cerrar sesión -->
-            <Button Content="Cerrar sesión" Margin="10,30,10,0" Width="150" Height="35" Background="Gray" Foreground="White" Click="CerrarSesion_Click" HorizontalAlignment="Left"/>
+
+            <Button Content="Cerrar sesión"
+                    Margin="20,40,20,0"
+                    Width="130" Height="38"
+                    Background="#6D6F72"
+                    Foreground="White"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    Click="CerrarSesion_Click"/>
         </StackPanel>
+
+        <!-- Panel derecho: Bienvenida -->
+        <Grid Grid.Column="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Bienvenido al sistema" FontSize="26" FontWeight="Bold" Foreground="#8fffc1" Margin="0,0,0,12" HorizontalAlignment="Center"/>
+                <TextBlock Text="Seleccione una opción del menú lateral." FontSize="16" Foreground="White" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Recursos para botones de menú -->
+        <Window.Resources>
+            <Style x:Key="MenuButtonStyle" TargetType="Button">
+                <Setter Property="Width" Value="150"/>
+                <Setter Property="Height" Value="30"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Background" Value="#263248"/>
+                <Setter Property="Foreground" Value="#8fffc1"/>
+                <Setter Property="BorderBrush" Value="#8fffc1"/>
+                <Setter Property="BorderThickness" Value="2"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Margin" Value="0,4,0,0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border CornerRadius="6" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Window.Resources>
     </Grid>
 </Window>

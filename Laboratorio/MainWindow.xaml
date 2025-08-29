@@ -1,20 +1,43 @@
 ﻿<Window x:Class="Laboratorio.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Login" Height="250" Width="400" WindowStartupLocation="CenterScreen">
+        Title="LOGIN" Height="300" Width="550" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#2c3440">
     <Grid>
-        <StackPanel Margin="40">
-            <TextBlock Text="Usuario:" Margin="0,0,0,5" FontWeight="Bold"/>
-            <TextBox x:Name="UsernameTextBox" Height="30" Margin="0,0,0,10" />
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-            <TextBlock Text="Contraseña:" Margin="0,0,0,5" FontWeight="Bold"/>
-            <PasswordBox x:Name="PasswordBox" Height="30" Margin="0,0,0,20" />
+        <!-- Panel azul con logo -->
+        <Grid Background="#1565C0">
+            <Image Source="Images/logo.png" Width="80" Height="80" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Grid>
 
-            <Button Content="Iniciar sesión"
-                    Height="35"
-                    Background="Red"
-                    Foreground="White"
-                    Click="LoginButton_Click"/>
-        </StackPanel>
+        <!-- Panel de login -->
+        <Grid Grid.Column="1" Margin="25,0,25,0">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="LOGIN" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right" Margin="0,0,0,10"/>
+                <!-- Username -->
+                <TextBlock Text="Username" Foreground="White" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                <Border BorderBrush="#fff" BorderThickness="0,0,0,1">
+                    <TextBox x:Name="UsernameTextBox" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="15"/>
+                </Border>
+                <!-- Password -->
+                <TextBlock Text="Password" Foreground="White" FontWeight="SemiBold" Margin="0,18,0,0"/>
+                <Border BorderBrush="#fff" BorderThickness="0,0,0,1">
+                    <PasswordBox x:Name="PasswordBox" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="15"/>
+                </Border>
+                <!-- Botón login -->
+                <Button Content="Log in"
+                        Height="35"
+                        Margin="0,25,0,0"
+                        Background="#222b38"
+                        Foreground="#8fffc1"
+                        FontWeight="Bold"
+                        BorderBrush="#8fffc1"
+                        BorderThickness="1"
+                        Click="LoginButton_Click"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>
